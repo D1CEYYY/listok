@@ -1,0 +1,85 @@
+{
+  "name": "listok",
+  "productName": "Listok",
+  "version": "1.5.1",
+  "description": "Листок — заметки и идеи на бумажных листках",
+  "author": "D1CEYYY",
+  "repository": "github:D1CEYYY/listok",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node test/smoke.js",
+    "build:win": "electron-builder --win --publish never",
+    "build:mac": "electron-builder --mac --publish never"
+  },
+  "build": {
+    "appId": "app.listok.notes",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "*.js",
+      "icon.ico",
+      "icon.png",
+      "ui/**/*",
+      "!test",
+      "!docs",
+      "!dist"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Listok-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Листок",
+      "createDesktopShortcut": "always",
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Listok-mac-${arch}.dmg",
+      "files": [
+        "!node_modules/koffi",
+        "!node_modules/@koromix"
+      ]
+    }
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  }
+}

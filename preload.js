@@ -1,0 +1,31 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  load: () => ipcRenderer.invoke('load'),
+  save: (json) => ipcRenderer.invoke('save', json),
+  saveSync: (json) => ipcRenderer.sendSync('save-sync', json),
+  window: (action) => ipcRenderer.send('window', action),
+  stickers: (list) => ipcRenderer.send('stickers', list),
+  autostart: (on) => ipcRenderer.invoke('autostart', on),
+  onSticker: (cb) => ipcRenderer.on('sticker-event', (_e, msg) => cb(msg)),
+  stickerLoad: () => ipcRenderer.invoke('sticker-load'),
+  stickerSend: (msg) => ipcRenderer.send('sticker-send', msg),
+  onStickerNote: (cb) => ipcRenderer.on('sticker-note', (_e, n) => cb(n)),
+  onStickerLeave: (cb) => ipcRenderer.on('sticker-leave', () => cb()),
+  quickInfo: (info) => ipcRenderer.send('quick-info', info),
+  onQuickNote: (cb) => ipcRenderer.on('quick-note', (_e, n) => cb(n)),
+  quickReady: () => ipcRenderer.send('quick-ready'),
+  quickSave: (n) => ipcRenderer.send('quick-save', n),
+  quickHide: () => ipcRenderer.send('quick-hide'),
+  onQuick: (name, cb) => ipcRenderer.on('quick-' + name, (_e, data) => cb(data)),
+  hotkey: () => ipcRenderer.invoke('hotkey'),
+  trayHint: () => ipcRenderer.send('tray-hint'),
+  onHidden: (cb) => ipcRenderer.on('hidden', () => cb()),
+  imageSave: (data) => ipcRenderer.invoke('image-save', data),
+  copies: () => ipcRenderer.invoke('copies'),
+  copyRestore: (name) => ipcRenderer.invoke('copy-restore', name),
+  cursorOutside: () => ipcRenderer.invoke('cursor-outside'),
+  remind: (n) => ipcRenderer.send('remind', n),
+  onStickerRing: (cb) => ipcRenderer.on('sticker-ring', () => cb()),
+  onNewNote: (cb) => ipcRenderer.on('new-note', () => cb())
+});
