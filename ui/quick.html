@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: listok:; style-src 'self' 'unsafe-inline'">
+<title>Быстрый листок</title>
+<script src="motion.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="quick.css">
+</head>
+<body>
+<article class="paper" data-color="cream">
+  <div class="grab"></div>
+  <button type="button" id="drop" title="Не сохранять" aria-label="Не сохранять"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  <textarea id="text" placeholder="Что пришло в голову?" aria-label="Текст быстрой заметки"></textarea>
+  <div id="photos" hidden></div>
+  <footer>
+    <div id="swatches" role="group" aria-label="Цвет бумаги"></div>
+    <select id="folder" aria-label="Папка"></select>
+    <button type="button" id="stick" aria-pressed="false" title="Сразу на рабочий стол" aria-label="Сразу на рабочий стол"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.5"/><path d="M7 17h6M10 14v3M10.5 6.5h4v4h-4z"/></svg></button>
+    <button type="button" id="done">Готово <kbd>Esc</kbd></button>
+  </footer>
+</article>
+<i class="tape"></i>
+<script src="paper.js"></script>
+<script src="list.js"></script>
+<script src="photos.js"></script>
+<script src="quick-ui.js"></script>
+</body>
+</html>

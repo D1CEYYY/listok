@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: listok:; style-src 'self' 'unsafe-inline'">
+<title>Листок</title>
+<script src="motion.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sticker.css">
+</head>
+<body>
+<article class="paper" data-color="cream">
+  <div class="grab" title="Потяни, чтобы передвинуть"></div>
+  <input id="title" type="text" maxlength="120" placeholder="Название" aria-label="Название заметки">
+  <div id="photos" hidden></div>
+  <textarea id="body" placeholder="Текст…" aria-label="Текст заметки"></textarea>
+  <div class="acts">
+    <button type="button" id="top" aria-pressed="false" title="Поверх всех окон" aria-label="Поверх всех окон"><svg viewBox="0 0 20 20"><path d="M4 3.5h12M10 16.5v-9M6 11l4-4 4 4"/></svg></button>
+    <button type="button" id="open" title="Открыть в приложении" aria-label="Открыть в приложении"><svg viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11.5 3.5h5v5M16 4l-7 7"/></svg></button>
+    <button type="button" id="off" title="Убрать с рабочего стола" aria-label="Убрать с рабочего стола"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+  <i class="grip" title="Потяни, чтобы изменить размер"></i>
+</article>
+<i class="tape"></i>
+<script src="paper.js"></script>
+<script src="list.js"></script>
+<script src="photos.js"></script>
+<script src="sticker.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+html, body { background: transparent; }
+body { position: relative; transform-origin: 50% 20px; opacity: 0; }
+body.on { opacity: 1; }
+.paper { position: absolute; inset: 24px 30px 44px; display: flex; flex-direction: column; padding: 0 24px 10px; box-shadow: 0 1px 2px #0007, 0 16px 26px -6px #000a, inset 0 0 0 .5px #ffffff30; transition: background-color .35s, color .35s; }
+.grab { height: 32px; flex: none; margin: 0 -24px; -webkit-app-region: drag; }
+.tape { width: 112px; height: 36px; margin-left: -56px; top: 6px; }
+#drop { position: absolute; top: 6px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; opacity: .55; -webkit-app-region: no-drag; }
+#drop:hover { opacity: 1; background: #7773; }
+#drop svg { width: 16px; height: 16px; }
+#text { flex: 1; min-height: 0; width: 100%; resize: none; padding: 0; font: 400 17px/1.45 var(--ui); user-select: text; }
+#text:focus-visible { outline: none; }
+#photos { flex: none; display: flex; gap: 14px; overflow: hidden; margin: 0 -10px; padding: 12px 10px 6px; }
+#photos .photo img { height: 62px; max-width: 120px; cursor: default; }
+#text::first-line, #text-mirror::first-line { font-weight: 650; }
+#text::placeholder { color: currentColor; opacity: .5; }
+footer { display: flex; align-items: center; gap: 6px; margin: 8px -10px 0; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--c) 18%, transparent); }
+#swatches { margin: 0 6px 0 4px; }
+#swatches button { width: 20px; height: 20px; }
+#folder { flex: 1; min-width: 0; padding: 7px 6px; border-radius: 6px; font-size: 13px; }
+#folder:hover, #stick:hover { background: #7772; }
+#folder option { color: #222; background: #fff; }
+#stick { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
+#stick[aria-pressed=true] { background: #5f8edb55; }
+#done { height: 34px; padding: 0 10px 0 16px; border-radius: 17px; background: var(--c); color: var(--p); font-weight: 550; display: flex; align-items: center; gap: 8px; }
+kbd { font: 500 11px/1 var(--ui); padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, var(--p) 22%, transparent); }

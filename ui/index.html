@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: listok:; style-src 'self' 'unsafe-inline'">
+<title>Листок</title>
+<script src="motion.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 17 17"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M7 3h6l-.8 5.2 2.6 2.6v1.4H5.2v-1.4l2.6-2.6zM10 12.4V17"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 5.5h12M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.6 8.5v5M11.4 8.5v5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H12a4.2 4.2 0 0 1 0 8.5H7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="13" rx="2.5"/><path d="m6.8 10.2 2.3 2.3 4.2-4.8"/></symbol>
+    <symbol id="i-desk" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.5"/><path d="M7 17h6M10 14v3M10.5 6.5h4v4h-4z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 20 20"><path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H4zM8.5 17.2h3"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="7.4" cy="8.3" r="1.3"/><path d="m3.5 14.5 4.2-3.6 2.8 2.3 2.9-3 3.4 3.4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <aside id="side">
+    <div class="today"><b id="day"></b><span id="month"></span></div>
+    <nav id="folders" aria-label="Папки"></nav>
+    <div class="foot"><button id="trash" type="button"><svg><use href="#i-trash"/></svg><span>Корзина</span><em></em></button>
+    <button id="gear" type="button" title="Настройки" aria-label="Настройки"><svg><use href="#i-gear"/></svg></button></div>
+  </aside>
+
+  <main id="desk">
+    <div class="winbar">
+      <button type="button" data-win="min" aria-label="Свернуть"><svg viewBox="0 0 12 12"><path d="M1.5 6h9"/></svg></button>
+      <button type="button" data-win="max" aria-label="Развернуть"><svg viewBox="0 0 12 12"><rect x="1.8" y="1.8" width="8.4" height="8.4"/></svg></button>
+      <button type="button" data-win="close" aria-label="Закрыть"><svg viewBox="0 0 12 12"><path d="m2 2 8 8M10 2l-8 8"/></svg></button>
+    </div>
+    <div class="tools">
+      <button id="folder-del" type="button"></button>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="text" placeholder="Найти заметку" aria-label="Найти заметку"></label>
+    </div>
+    <div id="scroll"><section id="board" aria-label="Заметки"></section></div>
+  </main>
+
+  <header id="banner"><canvas></canvas><input id="title" type="text" maxlength="28" aria-label="Название папки"></header>
+</div>
+
+<div id="overlay" hidden>
+  <article id="sheet" role="dialog" aria-modal="true" aria-label="Заметка">
+    <i class="tape"></i>
+    <input id="n-title" type="text" placeholder="Название" maxlength="120" aria-label="Название заметки">
+    <div id="n-photos" hidden></div>
+    <textarea id="n-body" placeholder="Запиши идею, пока не убежала…" aria-label="Текст заметки"></textarea>
+    <footer>
+      <div id="swatches" role="group" aria-label="Цвет бумаги"></div>
+      <select id="n-folder" aria-label="Папка"></select>
+      <button type="button" id="n-check" title="Пункт списка (Ctrl+L)" aria-label="Пункт списка"><svg><use href="#i-check"/></svg></button>
+      <button type="button" id="n-photo" title="Картинка (или Ctrl+V)" aria-label="Добавить картинку"><svg><use href="#i-photo"/></svg></button>
+      <button type="button" id="n-bell" title="Напомнить" aria-label="Напомнить"><svg><use href="#i-bell"/></svg></button>
+      <button type="button" id="n-desk" title="На рабочий стол" aria-label="На рабочий стол"><svg><use href="#i-desk"/></svg></button>
+      <button type="button" id="n-pin" title="Закрепить" aria-label="Закрепить"><svg><use href="#i-pin"/></svg></button>
+      <button type="button" id="n-del" title="В корзину" aria-label="В корзину"><svg><use href="#i-trash"/></svg></button>
+      <button type="button" id="n-done">Готово</button>
+    </footer>
+    <input id="n-file" type="file" accept="image/*" multiple hidden>
+    <div id="bell" role="dialog" aria-label="Напоминание" hidden>
+      <div id="bell-picks"></div>
+      <div class="own"><input id="bell-time" type="datetime-local" aria-label="Дата и время"><button type="button" id="bell-set">Напомнить</button></div>
+      <button type="button" id="bell-off">Убрать напоминание</button>
+    </div>
+  </article>
+</div>
+
+<div id="settings" hidden>
+  <article class="paper" data-color="white" role="dialog" aria-modal="true" aria-label="Настройки">
+    <i class="tape"></i>
+    <button type="button" id="set-close" aria-label="Закрыть"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    <h2>Настройки</h2>
+    <label class="switch"><span>Запускать при включении компьютера</span><input id="set-auto" type="checkbox" role="switch"></label>
+    <h3>Копии заметок</h3><ul id="set-copies"></ul>
+  </article>
+</div>
+
+<div id="viewer" hidden><img alt="Картинка из заметки"></div>
+
+<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+
+<script src="paper.js"></script>
+<script src="list.js"></script>
+<script src="photos.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
